@@ -29,7 +29,6 @@ old_private_key_pem_path, old_crt_path)
 @click.option('--with-trivy', is_flag=True, help="the Harbor instance is to be deployed with Trivy")
 def prepare(conf, with_trivy):
 
-    delfile(config_dir)
     config_dict = parse_yaml_config(conf, with_trivy=with_trivy)
     try:
         validate(config_dict)
@@ -38,6 +37,7 @@ def prepare(conf, with_trivy):
         logging.error(e)
         sys.exit(-1)
 
+    delfile(config_dir)
     prepare_portal(config_dict)
     prepare_log_configs(config_dict)
     prepare_nginx(config_dict)
